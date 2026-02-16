@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Netflix Clone
+
+A modern Netflix clone built with Next.js, Tailwind CSS, shadcn/ui, and Supabase for authentication.
+
+## Features
+
+- 🎬 **Modern UI/UX**: Beautiful, responsive design with liquid glass effects
+- 🔐 **User Authentication**: Complete signup/login system with Supabase
+- 📱 **Responsive Design**: Works perfectly on all devices
+- 🎯 **Personalized Content**: Continue watching section for logged-in users
+- 🎨 **Liquid Glass Icons**: Modern, glassmorphic design elements
+- 📺 **Video Integration**: YouTube video embedding for trailers
+- 🎭 **Movie Categories**: Multiple content categories (Trending, Continue Watching, Top Rated, etc.)
+- 🔄 **Interactive Elements**: Hover effects, smooth transitions, and animations
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: JavaScript (.jsx)
+- **Styling**: Tailwind CSS
+- **UI Components**: shadcn/ui
+- **Authentication**: Supabase
+- **Icons**: Lucide React
+- **Images**: TMDB API placeholders
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- Supabase account and project
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd netflix-clone
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+Create a `.env.local` file in the root directory:
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url_here
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+### Supabase Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Create a new project in [Supabase](https://supabase.com)
+2. Go to Settings > API and copy your Project URL and anon key
+3. Add them to your `.env.local` file
+4. Enable Email/Password authentication in Authentication > Settings
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/
+│   ├── auth/
+│   │   ├── login/
+│   │   └── signup/
+│   ├── movie/
+│   │   └── [id]/
+│   ├── globals.css
+│   ├── layout.jsx
+│   └── page.jsx
+├── components/
+│   ├── ui/
+│   │   ├── button.jsx
+│   │   ├── card.jsx
+│   │   └── input.jsx
+│   ├── Hero.jsx
+│   ├── MovieCard.jsx
+│   ├── MovieRow.jsx
+│   └── Navbar.jsx
+└── lib/
+    ├── supabase.js
+    └── utils.js
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Features Overview
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Authentication
+- User signup with email verification
+- Secure login with password
+- Persistent sessions
+- Protected routes for personalized content
+
+### Homepage
+- Hero section with featured content
+- Multiple content rows with horizontal scrolling
+- Continue watching section (only for logged-in users)
+- Interactive movie cards with hover effects
+- Smooth animations and transitions
+
+### Movie Details
+- Full movie information display
+- Embedded YouTube trailers
+- Cast and crew information
+- Related content recommendations
+- Add to list, like, and share functionality
+
+### Design Features
+- Liquid glass effects with backdrop blur
+- Dark theme matching Netflix aesthetic
+- Responsive design for all screen sizes
+- Custom scrollbar styling
+- Smooth hover animations
+
+## Customization
+
+### Adding Movies
+Edit the movies array in `src/app/page.jsx` and `src/app/movie/[id]/page.jsx` to add your own content.
+
+### Styling
+The project uses Tailwind CSS with custom CSS variables for theming. You can customize colors and styles in:
+- `tailwind.config.js` for Tailwind configuration
+- `src/app/globals.css` for custom styles and animations
+
+### Components
+All UI components are built with shadcn/ui and can be customized in the `src/components/ui/` directory.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Commit and push the changes
+5. Open a pull request
+
+## License
+
+This project is for educational purposes only. All content and trademarks belong to their respective owners.
+
+## Future Enhancements
+
+- [ ] Real TMDB API integration
+- [ ] User profiles and preferences
+- [ ] Watch history tracking
+- [ ] Search functionality
+- [ ] Video streaming integration
+- [ ] Mobile app version
+- [ ] Admin dashboard for content management
